@@ -1,0 +1,539 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* ============================================================
+   ANNUAL CONVENTION 2026 — Royal Reveal design system
+   ============================================================ */
+
+@theme inline {
+  --font-display: var(--font-cinzel);
+  --font-editorial: var(--font-playfair);
+  --font-script: var(--font-greatvibes);
+  --font-body: var(--font-manrope);
+  --font-gentium: var(--font-gentium);
+}
+
+::selection {
+  background: rgba(233, 196, 106, 0.85);
+  color: #1a1005;
+}
+
+/* ---- Gold-foil typography ---- */
+.gold-text {
+  background: linear-gradient(
+    177deg,
+    #fdf3cf 6%,
+    #f6dfa0 28%,
+    #e3b254 50%,
+    #b07d1c 66%,
+    #f0d382 88%,
+    #f9ecc0 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 14px rgba(233, 196, 106, 0.22));
+}
+
+.gold-text-static {
+  color: #e9c46a;
+}
+
+.red-script {
+  background: linear-gradient(180deg, #ff8a94 0%, #e63b52 55%, #b31230 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 12px rgba(200, 16, 46, 0.35));
+}
+
+/* ---- Frosted glass countdown cards ---- */
+.glass-card {
+  background: linear-gradient(
+    165deg,
+    rgba(255, 244, 214, 0.1) 0%,
+    rgba(255, 244, 214, 0.035) 55%,
+    rgba(163, 18, 38, 0.06) 100%
+  );
+  -webkit-backdrop-filter: blur(14px) saturate(1.25);
+  backdrop-filter: blur(14px) saturate(1.25);
+  border: 1px solid rgba(246, 222, 160, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 245, 215, 0.25),
+    inset 0 -12px 24px -18px rgba(0, 0, 0, 0.7),
+    0 18px 44px -18px rgba(0, 0, 0, 0.65),
+    0 0 34px -12px rgba(233, 196, 106, 0.28);
+}
+
+/* ---- Background photo: slow cinematic zoom ---- */
+@keyframes kenburns {
+  from {
+    transform: scale(1.015) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.14) translate3d(1.4%, -1.6%, 0);
+  }
+}
+.kb-active {
+  animation: kenburns 8.6s ease-out forwards;
+}
+
+/* ---- Aurora blobs ---- */
+@keyframes drift-a {
+  0% {
+    transform: translate3d(-6%, -4%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(9%, 7%, 0) scale(1.18);
+  }
+  100% {
+    transform: translate3d(-3%, 10%, 0) scale(0.94);
+  }
+}
+@keyframes drift-b {
+  0% {
+    transform: translate3d(5%, 8%, 0) scale(0.96);
+  }
+  50% {
+    transform: translate3d(-8%, -6%, 0) scale(1.16);
+  }
+  100% {
+    transform: translate3d(6%, -10%, 0) scale(1.02);
+  }
+}
+@keyframes drift-c {
+  0% {
+    transform: translate3d(0, 6%, 0) scale(1.05);
+  }
+  50% {
+    transform: translate3d(8%, -8%, 0) scale(0.92);
+  }
+  100% {
+    transform: translate3d(-9%, 4%, 0) scale(1.12);
+  }
+}
+.aurora-a {
+  animation: drift-a 26s ease-in-out infinite alternate;
+}
+.aurora-b {
+  animation: drift-b 34s ease-in-out infinite alternate;
+}
+.aurora-c {
+  animation: drift-c 40s ease-in-out infinite alternate;
+}
+
+/* ---- (film-grain noise removed: it read as speckle on large screens) ---- */
+
+/* ---- Countdown digit tick ----
+   Starts from a soft 0.35 opacity (never full blank), so the digits
+   gently settle each second instead of blinking out. */
+@keyframes tick-in {
+  0% {
+    opacity: 0.35;
+    transform: translateY(-0.32em) scale(0.97);
+    filter: blur(2px);
+  }
+  55% {
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.tick-num {
+  animation: tick-in 0.42s cubic-bezier(0.2, 0.65, 0.25, 1.05) both;
+}
+
+/* ---- Golden halo pulse behind the logo ---- */
+@keyframes halo-breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.12);
+  }
+}
+.halo-breathe {
+  animation: halo-breathe 5.2s ease-in-out infinite;
+}
+
+/* ---- Hero logo: lively bounce with squash, stretch & a playful tilt ---- */
+@keyframes logo-bounce {
+  0%,
+  100% {
+    transform: translateY(0) scale(1, 1) rotate(0deg);
+  }
+  10% {
+    transform: translateY(2px) scale(1.05, 0.94) rotate(0deg);
+  }
+  34% {
+    transform: translateY(-16px) scale(0.968, 1.04) rotate(-2.4deg);
+  }
+  60% {
+    transform: translateY(0) scale(1.035, 0.955) rotate(1.6deg);
+  }
+  74% {
+    transform: translateY(-5px) scale(0.988, 1.014) rotate(-1deg);
+  }
+  88% {
+    transform: translateY(0) scale(1, 1) rotate(0deg);
+  }
+}
+.logo-bounce {
+  animation: logo-bounce 3.2s ease-in-out infinite;
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+
+/* ---- Ground shadow breathing in counter-phase with the bounce ----
+   Same 3.2s clock as .logo-bounce: the shadow contracts and fades while
+   the logo is airborne and spreads out at the moment of "landing". */
+@keyframes logo-shadow {
+  0%,
+  88%,
+  100% {
+    transform: translateX(-50%) scale(1, 1);
+    opacity: 0.5;
+  }
+  10% {
+    transform: translateX(-50%) scale(1.12, 1);
+    opacity: 0.62;
+  }
+  34% {
+    transform: translateX(-50%) scale(0.5, 1);
+    opacity: 0.14;
+  }
+  60% {
+    transform: translateX(-50%) scale(1.18, 1);
+    opacity: 0.68;
+  }
+  74% {
+    transform: translateX(-50%) scale(0.86, 1);
+    opacity: 0.4;
+  }
+}
+.logo-ground-shadow {
+  animation: logo-shadow 3.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* ---- Apex glint: a star flash exactly when the bounce peaks ---- */
+@keyframes logo-glint {
+  0%,
+  24%,
+  58%,
+  100% {
+    opacity: 0;
+    transform: scale(0.35) rotate(0deg);
+  }
+  34% {
+    opacity: 1;
+    transform: scale(1.3) rotate(26deg);
+  }
+  44% {
+    opacity: 0.3;
+    transform: scale(0.75) rotate(40deg);
+  }
+}
+.logo-glint {
+  animation: logo-glint 3.2s ease-in-out infinite;
+  filter: drop-shadow(0 0 10px rgba(255, 240, 195, 1));
+  pointer-events: none;
+}
+
+/* ---- Rotating glitter ring around the logo ---- */
+@keyframes ring-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.logo-ring {
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(233, 196, 106, 0.95) 55deg,
+    transparent 115deg,
+    transparent 175deg,
+    rgba(255, 240, 200, 0.8) 225deg,
+    transparent 285deg
+  );
+  -webkit-mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - 3px),
+    #000 calc(100% - 2px)
+  );
+  mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - 3px),
+    #000 calc(100% - 2px)
+  );
+  animation: ring-spin 5.2s linear infinite;
+  opacity: 1;
+  filter: drop-shadow(0 0 6px rgba(233, 196, 106, 0.75));
+}
+
+/* ---- Gold sheen sweeping across the logo ---- */
+@keyframes sheen-sweep {
+  0% {
+    transform: translateX(-190%) skewX(-18deg);
+  }
+  42%,
+  100% {
+    transform: translateX(270%) skewX(-18deg);
+  }
+}
+.sheen-bar {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 244, 214, 0.45) 35%,
+    rgba(255, 255, 255, 0.92) 50%,
+    rgba(255, 244, 214, 0.45) 65%,
+    transparent 100%
+  );
+  mix-blend-mode: screen;
+  filter: blur(1px);
+  animation: sheen-sweep 4.2s ease-in-out infinite;
+}
+
+/* ---- Twinkling sparkles around the logo ---- */
+@keyframes sparkle-twinkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.2) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15) rotate(80deg);
+  }
+}
+.sparkle {
+  animation: sparkle-twinkle 2.4s ease-in-out infinite;
+  filter: drop-shadow(0 0 6px rgba(255, 231, 165, 1));
+  pointer-events: none;
+}
+
+/* ---- LIVE badge ---- */
+@keyframes live-dot {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(230, 59, 82, 0.55);
+  }
+  50% {
+    opacity: 0.75;
+    box-shadow: 0 0 0 9px rgba(230, 59, 82, 0);
+  }
+}
+.live-dot {
+  animation: live-dot 1.6s ease-in-out infinite;
+}
+
+@keyframes live-glow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 18px rgba(233, 196, 106, 0.35));
+  }
+  50% {
+    filter: drop-shadow(0 0 42px rgba(233, 196, 106, 0.75));
+  }
+}
+.live-glow {
+  animation: live-glow 2.4s ease-in-out infinite;
+}
+
+/* ---- Countdown pop-up: 12-second self-closing bar ---- */
+@keyframes popup-close-bar {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+.popup-close-bar {
+  animation: popup-close-bar 12s linear both;
+  transform-origin: left center;
+}
+
+/* ---- Confetti over the countdown pop-up ----
+   Pieces rain from the top of the screen in a steady stream and
+   tumble as they fall; each fades itself out at the end of its own
+   journey. Like the emblem's bounce, the shower keeps playing even
+   under reduced motion: it is the requested celebration. */
+.confetti-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  overflow: hidden;
+  pointer-events: none;
+}
+.confetti-piece {
+  position: absolute;
+  top: 0;
+  opacity: 0;
+  will-change: transform;
+  animation-name: confetti-fall;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+  box-shadow: 0 0 8px rgba(251, 191, 36, 0.28);
+}
+@keyframes confetti-fall {
+  0% {
+    transform: translate3d(0, -6vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  7% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--dx, 0px), 112vh, 0) rotate(var(--rot, 540deg));
+    opacity: 0;
+  }
+}
+
+/* ---- Respect users who prefer less motion ----
+   Ambient scenery stills down under reduced motion, but the emblem's
+   bounce & glitter deliberately keep playing: this page is displayed
+   on the church's big screen, where the living logo is the
+   requested branding. */
+@media (prefers-reduced-motion: reduce) {
+  .kb-active,
+  .aurora-a,
+  .aurora-b,
+  .aurora-c,
+  .tick-num,
+  .live-dot,
+  .live-glow,
+  .popup-close-bar {
+    animation: none !important;
+  }
+}
